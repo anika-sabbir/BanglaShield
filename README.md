@@ -101,7 +101,7 @@ Actual Hate| 1140| 847
 
 🌐 Live Demo
 
-Coming Soon (Render Deployment)
+https://banglashield.onrender.com
 
 ---
 
