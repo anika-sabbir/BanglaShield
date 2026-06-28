@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BanglaSenti Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+
+    <h1>📊 Dashboard</h1>
+    <a href="/" class="back-btn">← Back to Home</a>
+
+    <div class="stats-box">
+        <div class="stat-card">
+            <h3>Total</h3>
+            <p>{{ stats.total }}</p>
+        </div>
+        <div class="stat-card hate">
+            <h3>Hate Speech</h3>
+            <p>{{ stats.hate }}</p>
+        </div>
+        <div class="stat-card normal">
+            <h3>Normal</h3>
+            <p>{{ stats.normal }}</p>
+        </div>
+    </div>
+
+    <h2>📈 Model Evaluation Metrics</h2>
+    <div class="stats-box">
+        <div class="stat-card">
+            <h3>Accuracy</h3>
+            <p>{{ metrics.accuracy }}%</p>
+        </div>
+        <div class="stat-card">
+            <h3>Precision</h3>
+            <p>{{ metrics.precision }}%</p>
+        </div>
+        <div class="stat-card">
+            <h3>Recall</h3>
+            <p>{{ metrics.recall }}%</p>
+        </div>
+        <div class="stat-card">
+            <h3>F1 Score</h3>
+            <p>{{ metrics.f1_score }}%</p>
+        </div>
+    </div>
+
+    <h2>🔬 Model Comparison</h2>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+        </tr>
+        {% for name, result in comparison.items() %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ result.accuracy }}%</td>
+            <td>{{ result.precision }}%</td>
+            <td>{{ result.recall }}%</td>
+            <td>{{ result.f1_score }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>🔢 Confusion Matrix</h2>
+    <table>
+        <tr>
+            <th></th>
+            <th>Predicted Normal</th>
+            <th>Predicted Hate</th>
+        </tr>
+        <tr>
+            <td><strong>Actual Normal</strong></td>
+            <td style="color:#3fb950">{{ metrics.confusion_matrix[0][0] }}</td>
+            <td style="color:#f85149">{{ metrics.confusion_matrix[0][1] }}</td>
+        </tr>
+        <tr>
+            <td><strong>Actual Hate</strong></td>
+            <td style="color:#f85149">{{ metrics.confusion_matrix[1][0] }}</td>
+            <td style="color:#3fb950">{{ metrics.confusion_matrix[1][1] }}</td>
+        </tr>
+    </table>
+
+    <h2>📋 Recent Predictions</h2>
+    <table>
+        <tr>
+            <th>Text</th>
+            <th>Result</th>
+            <th>Confidence</th>
+            <th>Time</th>
+        </tr>
+        {% for row in predictions %}
+        <tr>
+            <td>{{ row[1][:50] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}%</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>

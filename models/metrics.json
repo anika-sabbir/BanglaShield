@@ -1,0 +1,1 @@
+{"accuracy": 74.97, "precision": 74.21, "recall": 74.97, "f1_score": 73.02, "confusion_matrix": [[3641, 358], [1140, 847]], "model_name": "Logistic Regression"}

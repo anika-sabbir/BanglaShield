@@ -1,0 +1,7 @@
+_pycache_/
+*.pyc
+venv/
+.vscode/
+banglasenti.db
+data/bangla_hate.csv
+data/bangla_clean.csv

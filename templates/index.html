@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BanglaSenti</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛡️ BanglaSenti</h1>
+    <p class="subtitle">Bangla Hate Speech & Cyberbullying Detector</p>
+
+    <div class="input-box">
+        <textarea id="inputText"
+            placeholder="এখানে বাংলা টেক্সট লিখুন..."
+            rows="5">
+        </textarea>
+        <button onclick="analyze()">Analyze Text</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+        <h2>Result:</h2>
+        <p id="resultText">—</p>
+        <p id="confidenceText">—</p>
+        <p id="modelText">—</p>
+        <p id="timeText">—</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard">📊 View Dashboard</a>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
